@@ -14,10 +14,9 @@ $site = [
     'group'       => 'Umara Group',
 
     // Address: AREA verified from press (RC Veteran Raya, Bintaro).
-    // Full street number [TBC] — change here.
-    'address_line'  => 'Jl. RC Veteran Raya No. ____', // <-- fill the number
+    'address_line'  => 'Jl. RC Veteran Raya No. 51',
     'address_area'  => 'Bintaro, South Jakarta',
-    'address_full'  => 'Jl. RC Veteran Raya No. ____, Bintaro, South Jakarta',
+    'address_full'  => 'Jl. RC Veteran Raya No. 51, Bintaro, South Jakarta',
 
     // Map link you provided
     'maps_link'     => 'https://maps.app.goo.gl/x8dLbPMy5oRHZYjVA',
@@ -30,8 +29,8 @@ $site = [
     'whatsapp'      => '62__________',      // international format, no "+", used for wa.me
     'email'         => 'hello@roemahumara.com',
 
-    // Opening hours [TBC]
-    'hours'         => 'Daily, __.__ – __.__',
+    // Opening hours
+    'hours'         => 'Daily, 10.00 – 22.00',
 
     // Social media [TBC] — leave '' to hide automatically
     'instagram'     => '',
