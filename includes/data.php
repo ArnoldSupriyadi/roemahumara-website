@@ -20,22 +20,36 @@ $site = [
 
     // Map link you provided
     'maps_link'     => 'https://maps.app.goo.gl/x8dLbPMy5oRHZYjVA',
-    // For the embedded map: Google Maps > Share > Embed a map,
-    // then paste the iframe "src" URL below. [TBC]
-    'maps_embed'    => '', // e.g. https://www.google.com/maps/embed?pb=...
+    // Embedded map (iframe "src"), built from the place in maps_link
+    'maps_embed'    => 'https://maps.google.com/maps?q=Roemah+Umara+Veteran,+Jl.+RC+Veteran+Raya,+Bintaro&z=16&output=embed',
 
     // Contact [TBC]
-    'phone'         => '+62 ___ ____ ____',
-    'whatsapp'      => '62__________',      // international format, no "+", used for wa.me
+    'phone'         => '628138828851',
+    'whatsapp'      => '628138828851',      // international format, no "+", used for WhatsApp links
     'email'         => 'hello@roemahumara.com',
 
     // Opening hours
-    'hours'         => 'Daily, 10.00 – 22.00',
+    'hours'         => 'Daily, 10:00 - 22:00',
 
     // Social media [TBC] — leave '' to hide automatically
     'instagram'     => '',
     'facebook'      => '',
     'tiktok'        => '',
+];
+
+/* ---------- RESTAURANT ----------
+   Dine-in restaurant. Signature dishes & capacity [TBC]. */
+$restaurant = [
+    'intro' => 'Authentic Nusantara dishes prepared from heritage recipes and quality ingredients — served in a warm setting for everyday family meals and special occasions.',
+
+    'capacity' => '___ seats',   // [TBC]
+
+    'highlights' => [
+        'Authentic Indonesian recipes',
+        'Family-friendly dining',
+        'Lunch & dinner, daily',
+        'Group & catering orders',   // [TBC]
+    ],
 ];
 
 /* ---------- BALLROOM ----------
@@ -80,39 +94,30 @@ $vip_rooms = [
     [
         'name'      => 'VIP Room — Small',
         'desc'      => 'A private room for intimate family dining or small meetings.',
-        'capacity'  => '___ pax',                  // [TBC]
+        'capacity'  => 'Up to 8 pax',
         'price'     => 'Rp _______ / Contact us',  // [TBC]
-        'facilities'=> ['Private room', 'Air conditioning'],
+        'facilities'=> ['Private room', 'Air conditioning', 'TV'],
     ],
     [
         'name'      => 'VIP Room — Large',
         'desc'      => 'A more spacious private room for larger gatherings or meetings.',
-        'capacity'  => '___ pax',                  // [TBC]
+        'capacity'  => 'Up to 20 pax',
         'price'     => 'Rp _______ / Contact us',  // [TBC]
         'facilities'=> ['Private room', 'Air conditioning', 'TV'],
     ],
 ];
 
-/* ---------- MENU (placeholder) ---------- */
-$menu_note = 'Full menu coming soon. For now, contact us for menu and pricing.';
-$menu_pdf  = ''; // set a path/URL if you have a PDF menu, e.g. 'assets/menu-roemah-umara.pdf'
-
-$menu_preview = [
-    'Appetizers'   => ['Dish name — Rp ___', 'Dish name — Rp ___'],
-    'Main Course'  => ['Dish name — Rp ___', 'Dish name — Rp ___', 'Dish name — Rp ___'],
-    'Desserts'     => ['Dish name — Rp ___', 'Dish name — Rp ___'],
-    'Beverages'    => ['Dish name — Rp ___', 'Dish name — Rp ___'],
-];
-
 /* ---------- NAVIGATION ---------- */
 $nav = [
     'index.php'    => 'Home',
-    'menu.php'     => 'Menu',
+    'index.php#restaurant' => 'Restaurant',
     'acara.php'    => 'Ballroom & VIP',
     'galeri.php'   => 'Gallery',
 ];
 
-/* WhatsApp (wa.me) link helper */
+/* WhatsApp (api.whatsapp.com) link helper */
 function wa_link($site, $text = 'Hello Roemah Umara, I would like to make a reservation.') {
-    return 'https://wa.me/' . $site['whatsapp'] . '?text=' . rawurlencode($text);
+    return 'https://api.whatsapp.com/send/?phone=' . $site['whatsapp']
+        . '&text=' . rawurlencode($text)
+        . '&type=phone_number&app_absent=0';
 }

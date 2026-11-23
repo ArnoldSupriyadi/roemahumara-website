@@ -1,15 +1,14 @@
 <?php
 $page_title="Gallery"; $active="galeri.php"; include __DIR__.'/includes/header.php';
 
-/* Replace with real photo paths, e.g. 'assets/img/gallery/1.jpg'.
-   If 'src' is empty (''), the cell shows a placeholder. */
+/* Gallery photos — add/remove entries here (files in assets/img/gallery/). */
 $gallery = [
-  ['label'=>'Interior','src'=>''],
-  ['label'=>'Signature Dish','src'=>''],
-  ['label'=>'Ballroom','src'=>''],
-  ['label'=>'VIP Room','src'=>''],
-  ['label'=>'Event Atmosphere','src'=>''],
-  ['label'=>'Details','src'=>''],
+  ['src'=>'assets/img/gallery/PUL00721.JPG', 'alt'=>'Roemah Umara'],
+  ['src'=>'assets/img/gallery/PUL00063.JPG', 'alt'=>'Roemah Umara'],
+  ['src'=>'assets/img/gallery/PUL00695.JPG', 'alt'=>'Roemah Umara'],
+  ['src'=>'assets/img/gallery/PUL00741.JPG', 'alt'=>'Roemah Umara'],
+  ['src'=>'assets/img/gallery/PUL00763.JPG', 'alt'=>'Roemah Umara'],
+  ['src'=>'assets/img/gallery/IMG_3426.JPG', 'alt'=>'Roemah Umara'],
 ];
 ?>
 
@@ -22,14 +21,11 @@ $gallery = [
 
 <section class="section">
   <div class="wrap">
-    <div class="ph mx-auto mb-4" style="max-width:640px"><b>Gallery placeholder:</b> replace the <code>$gallery</code> array at the top of <code>galeri.php</code> with real photo paths. 4:3 ratio, uniform size recommended.</div>
     <div class="gallery-grid">
-      <?php foreach($gallery as $g): ?>
-        <?php if(!empty($g['src'])): ?>
-          <img class="cell" style="object-fit:cover" src="<?= htmlspecialchars($g['src']) ?>" alt="<?= htmlspecialchars($g['label']) ?>">
-        <?php else: ?>
-          <div class="cell"><?= htmlspecialchars($g['label']) ?></div>
-        <?php endif; ?>
+      <?php foreach($gallery as $i => $g): ?>
+        <div class="img-ph">
+          <img src="<?= htmlspecialchars($g['src']) ?>" alt="<?= htmlspecialchars($g['alt'].' — photo '.($i+1)) ?>" width="1800" height="1199" loading="lazy">
+        </div>
       <?php endforeach; ?>
     </div>
   </div>

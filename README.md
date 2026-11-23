@@ -16,7 +16,6 @@ Or drop the folder into XAMPP `htdocs` / Laragon `www`. No database needed.
 ## Pages (4)
 ```
 index.php    Home
-menu.php     Menu (preview + PDF slot)
 acara.php    Ballroom & VIP Rooms   ← main event page (#ballroom, #vip anchors)
 galeri.php   Gallery
 ```
@@ -40,7 +39,6 @@ assets/img/    logos (transparent background) + color guide
 - [ ] `instagram` / `facebook` / `tiktok` (leave '' to hide)
 - [ ] `$ballroom['configs']` capacities + `$ballroom['facilities']` (projector, sound system, …)
 - [ ] `$vip_rooms` capacities + **prices** (small / large)
-- [ ] `$menu_preview` or `$menu_pdf` — real menu
 - [ ] `galeri.php` → `$gallery` array — real photos (4:3)
 
 Placeholders are marked `[TBC]` in comments and show as dashed gold boxes on the page.

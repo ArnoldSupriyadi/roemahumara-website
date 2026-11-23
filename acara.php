@@ -69,9 +69,10 @@
               <?php foreach($v['facilities'] as $f): ?><li><?= htmlspecialchars($f) ?></li><?php endforeach; ?>
             </ul>
             <hr style="border-color:rgba(168,111,31,.2)">
-            <p class="mb-1" style="color:#4a3f2c"><strong>Price:</strong> <?= htmlspecialchars($v['price']) ?></p>
-            <div class="ph"><b>Price placeholder</b> — change in <code>data.php → $vip_rooms</code>.</div>
-            <a class="btn btn-outline mt-2" href="<?= htmlspecialchars(wa_link($site, 'Hello, I would like to ask about the '.$v['name'])) ?>" target="_blank" rel="noopener">Check Availability</a>
+            <a class="btn btn-wa w-100 justify-content-center mt-2" href="<?= htmlspecialchars(wa_link($site, 'Hello Roemah Umara, I would like to ask about the '.$v['name'].'.')) ?>" target="_blank" rel="noopener" aria-label="Contact us about the <?= htmlspecialchars($v['name']) ?> via WhatsApp">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.8-.6-3-1.3-5-4.4-5.1-4.6-.2-.2-1.3-1.7-1.3-3.2s.8-2.3 1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5.2.6.8 2 .9 2.1.1.1.1.3 0 .5-.1.2-.2.4-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.7.9.3.1.4.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+              Contact Us via WhatsApp
+            </a>
           </div>
         </div>
       <?php endforeach; ?>

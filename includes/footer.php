@@ -43,6 +43,14 @@
   const nav = document.getElementById('mainNav');
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
   window.addEventListener('scroll', onScroll); onScroll();
+
+  // Mobile menu: solid background while open, close after a link is tapped
+  const menu = document.getElementById('navMenu');
+  menu.addEventListener('show.bs.collapse', () => nav.classList.add('menu-open'));
+  menu.addEventListener('hidden.bs.collapse', () => nav.classList.remove('menu-open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    if (menu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menu).hide();
+  }));
 </script>
 </body>
 </html>
