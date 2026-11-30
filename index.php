@@ -2,7 +2,12 @@
 
 <!-- ================= HERO ================= -->
 <header class="hero">
-  <img class="hero__mark" src="assets/img/logo-gold.png" alt="">
+  <div class="hero__media">
+    <img src="assets/img/hero/hero-satay-1400.webp"
+         srcset="assets/img/hero/hero-satay-800.webp 800w, assets/img/hero/hero-satay-1400.webp 1400w, assets/img/hero/hero-satay-2000.webp 2000w"
+         sizes="(max-width: 991.98px) 100vw, 75vw"
+         alt="Satay served with sambal, lime and lontong at Roemah Umara" width="2000" height="1332" fetchpriority="high">
+  </div>
   <div class="wrap">
     <div class="hero__content">
       <span class="eyebrow">Restaurant · Ballroom · VIP Rooms</span>
@@ -12,6 +17,10 @@
         <a class="btn btn-gold btn-lg" href="<?= htmlspecialchars(wa_link($site, 'Hello Roemah Umara, I would like to make a reservation.')) ?>" target="_blank" rel="noopener">Reserve via WhatsApp</a>
         <a class="btn btn-outline btn-lg" href="#services">Explore Our Services</a>
       </div>
+      <p class="hero__info">
+        <span><?= htmlspecialchars($site['hours']) ?></span>
+        <a href="<?= htmlspecialchars($site['maps_link']) ?>" target="_blank" rel="noopener"><?= htmlspecialchars($site['address_line']) ?></a>
+      </p>
     </div>
   </div>
 </header>
@@ -70,7 +79,7 @@
 <!-- ================= 01 · RESTAURANT ================= -->
 <section class="section section--paper" id="restaurant">
   <div class="wrap">
-    <div class="row align-items-center g-5">
+    <div class="row align-items-center gx-4 gx-xxl-5 gy-5">
       <div class="col-lg-6">
         <img class="media-img" src="assets/img/restaurant/restaurant-01.jpg" alt="A spread of signature Nusantara dishes at Roemah Umara — satay, curry, soup and nasi tumpeng" width="1800" height="1199" loading="lazy">
       </div>
@@ -97,7 +106,7 @@
 <!-- ================= 02 · BALLROOM ================= -->
 <section class="section" id="ballroom">
   <div class="wrap">
-    <div class="row align-items-center g-5 flex-lg-row-reverse">
+    <div class="row align-items-center gx-4 gx-xxl-5 gy-5 flex-lg-row-reverse">
       <div class="col-lg-6">
         <div class="img-ph img-ph--tall">
           <img class="media-img" src="assets/img/ballroom/Elegant-Ballroom-Banquet-Setup.png" alt="The Grand Ballroom at Roemah Umara set for a banquet — round tables with cream linens and black chairs facing a carved gold Javanese stage backdrop" width="1672" height="941" loading="lazy" style="object-position:30% center">
@@ -110,9 +119,10 @@
 
         <div class="row g-3 my-3">
           <?php foreach($ballroom['configs'] as $c): ?>
-            <div class="col-sm-6">
+            <div class="col-12">
               <div class="card-lux">
-                <h3 class="mb-0"><?= htmlspecialchars($c['name']) ?></h3>
+                <h3><?= htmlspecialchars($c['name']) ?></h3>
+                <p class="muted mb-0"><?= htmlspecialchars($c['desc']) ?></p>
               </div>
             </div>
           <?php endforeach; ?>
@@ -134,7 +144,7 @@
 <!-- ================= 03 · VIP ROOMS ================= -->
 <section class="section section--ink1" id="vip">
   <div class="wrap">
-    <div class="row align-items-center g-5">
+    <div class="row align-items-center gx-4 gx-xxl-5 gy-5">
       <div class="col-lg-6">
         <div class="ph-stack">
           <div class="img-ph img-ph--wide">

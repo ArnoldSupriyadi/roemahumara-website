@@ -10,42 +10,53 @@
 <!-- ============ BALLROOM ============ -->
 <section class="section" id="ballroom">
   <div class="wrap">
-    <div class="row g-5 align-items-start">
-      <div class="col-lg-5">
+
+    <div class="ballroom-intro">
+      <div>
         <span class="eyebrow">Ballroom</span>
-        <h2 class="section-title">4 Ballrooms,<br>1 Grand Space</h2>
+        <h2 class="section-title mb-0">4 Ballrooms,<br>1 Grand Space</h2>
+      </div>
+      <div>
         <p class="lead"><?= htmlspecialchars($ballroom['intro']) ?></p>
-        <div class="mt-3">
+        <div>
           <?php foreach($ballroom['events'] as $e): ?><span class="pill"><?= htmlspecialchars($e) ?></span><?php endforeach; ?>
         </div>
       </div>
-
-      <div class="col-lg-7">
-        <div class="row g-4">
-          <?php foreach($ballroom['configs'] as $c): ?>
-            <div class="col-sm-6">
-              <div class="card-lux">
-                <span class="pill"><?= htmlspecialchars($c['units']) ?></span>
-                <h3 class="mt-2"><?= htmlspecialchars($c['name']) ?></h3>
-                <p class="muted"><?= htmlspecialchars($c['desc']) ?></p>
-                <p class="cap">Capacity: <?= htmlspecialchars($c['capacity']) ?></p>
-              </div>
-            </div>
-          <?php endforeach; ?>
-        </div>
-
-        <div class="card-lux mt-4">
-          <span class="eyebrow">Supporting Facilities</span>
-          <div class="ph"><b>Not final:</b> facilities & capacity are placeholders. Update in <code>includes/data.php → $ballroom</code>.</div>
-          <ul class="tick mt-2 row">
-            <?php foreach($ballroom['facilities'] as $f): ?>
-              <li class="col-sm-6"><?= htmlspecialchars($f) ?></li>
-            <?php endforeach; ?>
-          </ul>
-          <p class="muted mt-2 mb-0"><?= htmlspecialchars($ballroom['price_note']) ?></p>
-        </div>
-      </div>
     </div>
+
+    <div class="ballroom-grid">
+      <?php foreach($ballroom['photos'] as $p):
+        $src   = 'assets/img/ballroom/web/'.$p['file'];
+        $large = strpos($p['layout'], 'feature') === 0;
+      ?>
+        <a class="img-ph<?= $p['layout'] ? ' ballroom-grid__'.htmlspecialchars($p['layout']) : '' ?>" href="<?= htmlspecialchars($src) ?>-full.webp" data-lightbox aria-label="View photo: <?= htmlspecialchars($p['alt']) ?>">
+          <img src="<?= htmlspecialchars($src) ?>-1280.webp"
+               srcset="<?= htmlspecialchars($src) ?>-640.webp 640w, <?= htmlspecialchars($src) ?>-1280.webp 1280w"
+               sizes="<?= $large ? '(max-width: 991.98px) 100vw, 600px' : '(max-width: 991.98px) 50vw, 300px' ?>"
+               alt="<?= htmlspecialchars($p['alt']) ?>" width="<?= (int)$p['w'] ?>" height="<?= (int)$p['h'] ?>" loading="lazy">
+        </a>
+      <?php endforeach; ?>
+    </div>
+
+    <div class="ballroom-panel">
+      <div class="ballroom-panel__col">
+        <?php foreach($ballroom['configs'] as $c): ?>
+          <span class="eyebrow"><?= htmlspecialchars($c['units']) ?></span>
+          <h3><?= htmlspecialchars($c['name']) ?></h3>
+          <p class="muted mb-0"><?= htmlspecialchars($c['desc']) ?></p>
+        <?php endforeach; ?>
+      </div>
+      <div class="ballroom-panel__col">
+        <span class="eyebrow">Supporting Facilities</span>
+        <ul class="tick ballroom-panel__list">
+          <?php foreach($ballroom['facilities'] as $f): ?>
+            <li><?= htmlspecialchars($f) ?></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+      <p class="ballroom-panel__note muted"><?= htmlspecialchars($ballroom['price_note']) ?></p>
+    </div>
+
   </div>
 </section>
 
@@ -89,4 +100,5 @@
   </div>
 </section>
 
+<script src="assets/js/lightbox.js" defer></script>
 <?php include __DIR__.'/includes/footer.php'; ?>

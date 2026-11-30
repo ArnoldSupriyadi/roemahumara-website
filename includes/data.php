@@ -60,17 +60,23 @@ $ballroom = [
 
     'configs' => [
         [
-            'name'      => 'Ballroom (per unit)',
-            'desc'      => 'One of four ballroom units, ideal for mid-sized events.',
-            'capacity'  => '___ pax',   // [TBC]
-            'units'     => '1 of 4 units',
+            'name'      => 'Ballroom',
+            'desc'      => 'Book one ballroom for a birthday or seminar, or open all four into one hall for a wedding or corporate gathering.',
+            'units'     => 'Four ballrooms in one',
         ],
-        [
-            'name'      => 'Grand Ballroom (combined)',
-            'desc'      => 'All four units combined into one large ballroom for major events.',
-            'capacity'  => '___ pax',   // [TBC]
-            'units'     => '4 units combined',
-        ],
+    ],
+
+    // Photos: assets/img/ballroom/web/{file}-640.webp & {file}-1280.webp
+    // layout: 'feature' / 'feature-end' (large), 'tall' (portrait), '' (standard)
+    'photos' => [
+        ['file' => 'ballroom-banquet-hall', 'layout' => 'feature', 'w' => 1280, 'h' => 720, 'alt' => 'Ballroom set for a banquet, with round tables facing a carved gold stage backdrop'],
+        ['file' => 'ballroom-birthday-table', 'layout' => 'tall', 'w' => 1280, 'h' => 1707, 'alt' => 'Round table dressed for a birthday celebration, with a presentation screen behind'],
+        ['file' => 'ballroom-birthday-decor', 'layout' => 'tall', 'w' => 1280, 'h' => 1707, 'alt' => 'Pink floral birthday decoration in the ballroom'],
+        ['file' => 'ballroom-stage-screen', 'layout' => 'feature-end', 'w' => 1280, 'h' => 853, 'alt' => 'Ballroom banquet tables facing a stage with a large screen'],
+        ['file' => 'ballroom-seminar', 'layout' => '', 'w' => 1280, 'h' => 719, 'alt' => 'Guests on bean bags watching a speaker on stage in the ballroom'],
+        ['file' => 'ballroom-table-setting', 'layout' => '', 'w' => 1280, 'h' => 719, 'alt' => 'Round table with folded napkins, a red runner and a floral centrepiece'],
+        ['file' => 'ballroom-table-detail', 'layout' => '', 'w' => 1280, 'h' => 719, 'alt' => 'Guest table with an orange runner, glassware and fresh flowers'],
+        ['file' => 'ballroom-dark-wood-station', 'layout' => '', 'w' => 1280, 'h' => 960, 'alt' => 'Dark wood display station with fresh flower arrangements'],
     ],
 
     // Supporting facilities [TBC] — add/remove items freely
